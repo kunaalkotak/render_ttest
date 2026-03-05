@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Two Sample T Test</title>
+</head>
+
+<body>
+
+<h2>Two Sample T-Test Calculator</h2>
+
+<form method="POST">
+
+<label>Sample 1 (comma separated)</label><br>
+<input type="text" name="sample1" placeholder="10,12,11,9"><br><br>
+
+<label>Sample 2 (comma separated)</label><br>
+<input type="text" name="sample2" placeholder="8,7,9,6"><br><br>
+
+<label>Alternative Hypothesis</label><br>
+<select name="alternative">
+<option value="two-sided">Two Sided</option>
+<option value="left">Left</option>
+<option value="right">Right</option>
+</select>
+
+<br><br>
+
+<button type="submit">Run Test</button>
+
+</form>
+
+{% if result %}
+
+<h3>Results</h3>
+
+<p>T Statistic: {{result.t_stat}}</p>
+<p>Manual P Value: {{result.p_manual}}</p>
+<p>Scipy P Value: {{result.p_scipy}}</p>
+
+{% endif %}
+
+</body>
+</html>
